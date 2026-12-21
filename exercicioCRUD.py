@@ -10,7 +10,9 @@
 # refazer = todo ['fazer café', 'caminhar']
 import os
 import json
+
 CAMINHO_ARQUIVO = 'tarefas.json'
+
 
 def listar(tarefas):
     print()
@@ -33,7 +35,6 @@ def desfazer(tarefas, tarefas_refazer):
     tarefa = tarefas.pop()
     print(f'{tarefa=} removida da lista de tarefas.')
     tarefas_refazer.append(tarefa)
-    print()
     listar(tarefas)
 
 
@@ -46,11 +47,10 @@ def refazer(tarefas, tarefas_refazer):
     tarefa = tarefas_refazer.pop()
     print(f'{tarefa=} adicionada na lista de tarefas.')
     tarefas.append(tarefa)
-    print()
     listar(tarefas)
 
 
-def adicionar(tarefa, tarefas):
+def adicionar(tarefa, tarefas, tarefas_refazer):
     print()
     tarefa = tarefa.strip()
     if not tarefa:
@@ -58,47 +58,61 @@ def adicionar(tarefa, tarefas):
         return
     print(f'{tarefa=} adicionada na lista de tarefas.')
     tarefas.append(tarefa)
-    print()
+    tarefas_refazer.clear()  # ação nova: não sobra nada para refazer
     listar(tarefas)
 
+
 def ler(caminho_arquivo):
-    dados = []
     try:
-      with open("tarefas.json", "r", encoding="utf-8") as f:
-        dados = json.load(f)
-        print(dados)
-    except Exception:
-      print("arquivo nao encontrado")
-      salvar(dados, caminho_arquivo)
-    return dados
-      
+        with open(caminho_arquivo, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        print('Arquivo não existe, criando um novo.')
+        salvar([], caminho_arquivo)
+        return []
+    except json.JSONDecodeError:
+        backup = caminho_arquivo + '.bak'
+        os.replace(caminho_arquivo, backup)
+        print(f'Arquivo corrompido! Backup salvo em {backup}. Começando do zero.')
+        return []
+    # qualquer outro erro: o programa quebra e mostra o traceback ("falhe alto")
+
+
+def recarregar(tarefas, tarefas_refazer, caminho_arquivo):
+    tarefas[:] = ler(caminho_arquivo)  # troca o conteúdo da MESMA lista
+    tarefas_refazer.clear()
+    listar(tarefas)
 
 
 def salvar(tarefas, caminho_arquivo):
-    with open(caminho_arquivo, "w", encoding="utf-8") as f:
+    with open(caminho_arquivo, 'w', encoding='utf-8') as f:
         json.dump(tarefas, f, indent=2, ensure_ascii=False)
-    print(f"✅ Salvo em {os.path.abspath(caminho_arquivo)}")   # ← debug
+    print(f'Salvo em {caminho_arquivo}')
+
+
+def limpar_tela():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
 
 tarefas = ler(CAMINHO_ARQUIVO)
 tarefas_refazer = []
 
 while True:
-    print('Comandos: listar, desfazer, refazer, ler ou salvar')
+    print('Comandos: listar, desfazer, refazer, ler, salvar, clear, sair')
     tarefa = input('Digite uma tarefa ou comando: ')
-    if tarefa == 'sair':
-      salvar(tarefas, CAMINHO_ARQUIVO)
-      break
-    
-    comandos = {
-      'listar': lambda: listar(tarefas),
-      'desfazer': lambda: desfazer(tarefas, tarefas_refazer),
-      'refazer': lambda: refazer(tarefas, tarefas_refazer),
-      'clear': lambda: os.system('clear'),
-      'adicionar': lambda: adicionar(tarefa, tarefas),
-      'ler': lambda: ler(CAMINHO_ARQUIVO),
-      'salvar': lambda: salvar(tarefas, CAMINHO_ARQUIVO)
-    }
-    comando = comandos.get(tarefa) if comandos.get(tarefa) is not None else \
-    comandos['adicionar']
-    comando()
 
+    if tarefa == 'sair':
+        salvar(tarefas, CAMINHO_ARQUIVO)
+        break
+
+    comandos = {
+        'listar': lambda: listar(tarefas),
+        'desfazer': lambda: desfazer(tarefas, tarefas_refazer),
+        'refazer': lambda: refazer(tarefas, tarefas_refazer),
+        'clear': limpar_tela,
+        'adicionar': lambda: adicionar(tarefa, tarefas, tarefas_refazer),
+        'ler': lambda: recarregar(tarefas, tarefas_refazer, CAMINHO_ARQUIVO),
+        'salvar': lambda: salvar(tarefas, CAMINHO_ARQUIVO),
+    }
+    comando = comandos.get(tarefa, comandos['adicionar'])
+    comando()
