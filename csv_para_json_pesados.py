@@ -1,13 +1,17 @@
 import csv
+import os
 from pathlib import Path
 from datetime import date
 import json
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 data_hoje = date.today()
 CAMINHO_CSV = Path(__file__).parent / "treinos.csv"
 
-PASTA_SAIDA = Path(__file__).parent / 'saida'
+PASTA_SAIDA = Path(__file__).parent / os.getenv("PASTA_SAIDA", "saida")
 PASTA_SAIDA.mkdir(parents=True, exist_ok=True)
 CAMINHO_JSON = PASTA_SAIDA / 'pesados.json'
 
