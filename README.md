@@ -3,9 +3,9 @@ Repositório dos meus estudos de Python e SQL rumo a AI Analyst.
 ## O que tem aqui
 | Arquivo | O que faz | Conceitos |
 |---|---|---|
-| exercicioCRUD.py | lista de tarefas com desfazer/refazer salva em JSON | funções, dict de comandos, json, tratamento de erro |
-| csv_para_json_pesados.py | filtra treinos pesados de um CSV e salva em JSON | csv, datetime, pathlib, .env |
-| ... | ... | ... |
+| exercicioCRUD.py | lista de tarefas com desfazer/refazer salva em JSON | funções, dict de comandos, json, tratamento de erro, backup |
+| csv_para_json_pesados.py | filtra treinos pesados de um CSV, calcula dias desde o treino e salva em JSON | csv, datetime, pathlib, .env |
+| csv_para_sqlite.py | carrega treinos de um CSV num SQLite e responde 3 perguntas com SQL | sqlite3, executemany, placeholders, UNIQUE + INSERT OR IGNORE, GROUP BY |
 
 ## Como rodar
 1. python -m venv venv
