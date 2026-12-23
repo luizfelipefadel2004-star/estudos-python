@@ -4,13 +4,13 @@
     "exercicio": "agacho",
     "carga": 120,
     "reps": 8,
-    "dias_desde": 6
+    "dias_desde": 8
   },
   {
     "data": "2026-12-18",
     "exercicio": "terra",
     "carga": 140,
     "reps": 5,
-    "dias_desde": 3
+    "dias_desde": 5
   }
 ]
