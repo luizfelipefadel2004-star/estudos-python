@@ -64,5 +64,6 @@ print('\n3. Séries com carga ≥ 100')
 for data, exercicio, carga in cursor.fetchall():
     print(data, exercicio, int(carga))
 
-
+cursor.close()
+connect.close()
 
