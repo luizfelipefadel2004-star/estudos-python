@@ -1,0 +1,23 @@
+{
+  "data": "2025-12-31",
+  "series": [
+    {
+      "exercicio": "leg press",
+      "series": 4,
+      "reps": 12,
+      "carga_kg": 200
+    },
+    {
+      "exercicio": "cadeira extensora",
+      "series": 3,
+      "reps": 15,
+      "carga_kg": 50
+    },
+    {
+      "exercicio": "panturrilha em pé",
+      "series": 4,
+      "reps": 20,
+      "carga_kg": 80
+    }
+  ]
+}

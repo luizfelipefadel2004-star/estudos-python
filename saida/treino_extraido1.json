@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-23",
+  "series": [
+    {
+      "exercicio": "puxada alta",
+      "series": 4,
+      "reps": 10,
+      "carga_kg": 60
+    },
+    {
+      "exercicio": "remada unilateral",
+      "series": 3,
+      "reps": 12,
+      "carga_kg": 30
+    },
+    {
+      "exercicio": "rosca martelo",
+      "series": 3,
+      "reps": 10,
+      "carga_kg": 12
+    }
+  ]
+}

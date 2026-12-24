@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-20",
+  "series": [
+    {
+      "exercicio": "supino reto",
+      "series": 3,
+      "reps": 10,
+      "carga_kg": 80
+    },
+    {
+      "exercicio": "supino reto",
+      "series": 2,
+      "reps": 8,
+      "carga_kg": 85
+    },
+    {
+      "exercicio": "crucifixo",
+      "series": 3,
+      "reps": 12,
+      "carga_kg": 16
+    }
+  ]
+}

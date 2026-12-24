@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-23",
+  "series": [
+    {
+      "exercicio": "supino",
+      "series": 4,
+      "reps": 8,
+      "carga_kg": 80
+    },
+    {
+      "exercicio": "agacho",
+      "series": 3,
+      "reps": 10,
+      "carga_kg": 100
+    },
+    {
+      "exercicio": "rosca direta",
+      "series": 3,
+      "reps": 12,
+      "carga_kg": 14
+    }
+  ]
+}

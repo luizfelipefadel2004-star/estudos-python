@@ -34,3 +34,5 @@ with open(CAMINHO_CSV, "r") as arquivo:
 
 with open(CAMINHO_JSON, "w", encoding="utf-8") as f:
     json.dump(treinos_pesados, f, indent=2, ensure_ascii=False)
+
+print(CAMINHO_JSON)
